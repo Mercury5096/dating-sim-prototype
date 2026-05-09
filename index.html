@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dating Sim Prototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section id="start-screen" class="screen active">
+      <div class="title-panel">
+        <p class="eyebrow">Visual Novel Prototype</p>
+        <h1>午後心動練習曲</h1>
+        <p class="intro">
+          一場短短十回合的相遇，試著用你的選擇靠近對方的心。
+        </p>
+        <div class="start-actions">
+          <button id="start-button" class="primary-button">開始遊戲</button>
+          <button id="continue-button" class="secondary-button hidden">繼續遊戲</button>
+          <button id="clear-save-button" class="secondary-button">清除進度</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gender-screen" class="screen">
+      <div class="choice-panel">
+        <p class="eyebrow">Player Setup</p>
+        <h2>選擇主角性別</h2>
+        <p class="intro">這會影響稱呼，但不會改變本幕關係進展規則。</p>
+        <div class="gender-buttons">
+          <button class="choice-button gender-choice-card" data-gender="male">
+            <img class="gender-portrait" src="" alt="">
+            <span class="gender-choice-name">男性主角</span>
+          </button>
+          <button class="choice-button gender-choice-card" data-gender="female">
+            <img class="gender-portrait" src="" alt="">
+            <span class="gender-choice-name">女性主角</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dialogue-screen" class="screen">
+      <div class="status-bar">
+        <span id="round-label">Round 1 / 10</span>
+        <span id="player-label">主角</span>
+        <span id="score-label">本幕關係進展 0</span>
+        <button id="mute-button" class="mute-button" type="button">靜音</button>
+      </div>
+      <div class="affection-meter" aria-label="本幕關係進展條">
+        <div id="affection-fill" class="affection-fill"></div>
+      </div>
+
+      <div id="scene-area" class="scene-area">
+        <div class="background-placeholder">Background Placeholder</div>
+        <button id="skip-opening-button" class="skip-opening-button hidden">跳過前導</button>
+        <div class="character-placeholder">
+          <div class="character-slot player-slot">
+            <img id="player-portrait" class="character-portrait" src="" alt="玩家主角立繪">
+            <span id="player-name-card" class="portrait-name-card"></span>
+          </div>
+          <div class="character-slot love-interest-slot">
+            <img id="love-interest-portrait" class="character-portrait" src="" alt="攻略角色立繪">
+            <span id="speaker-name" class="portrait-name-card">寧錚</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-box">
+        <p id="dialogue-text"></p>
+        <p id="continue-hint" class="continue-hint hidden">點擊以繼續</p>
+        <div id="option-list" class="option-list"></div>
+      </div>
+    </section>
+
+    <section id="ending-screen" class="screen">
+      <div class="ending-panel">
+        <p class="eyebrow">Ending</p>
+        <h2 id="ending-title"></h2>
+        <img id="ending-image" class="ending-image hidden" src="" alt="結局 CG">
+        <p id="ending-text"></p>
+        <p id="final-score" class="final-score"></p>
+        <button id="restart-button" class="primary-button">重新開始</button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="bgm-audio" src="assets/sound/BG_music.mp3" loop preload="auto"></audio>
+  <audio id="rain-audio" src="assets/sound/rain-sound.mp3" loop preload="auto"></audio>
+
+  <script src="gameData.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
