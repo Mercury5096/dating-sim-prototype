@@ -61,7 +61,9 @@ function hasSavedGame() {
 }
 
 function updateSaveButtons() {
-  continueButton.classList.toggle("hidden", !hasSavedGame());
+  const hasSave = hasSavedGame();
+  continueButton.classList.toggle("hidden", !hasSave);
+  clearSaveButton.classList.toggle("hidden", !hasSave);
 }
 
 function setupGameDataText() {
@@ -239,7 +241,10 @@ function renderOptions(options) {
     const button = document.createElement("button");
     button.className = "option-button";
     button.textContent = option.text;
-    button.addEventListener("click", () => chooseOption(option, optionIndex));
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      chooseOption(option, optionIndex);
+    });
     optionList.appendChild(button);
   });
 }
@@ -404,6 +409,16 @@ function clearSavedGame() {
   updateSaveButtons();
 }
 
+function handleClearSaveClick() {
+  if (!hasSavedGame()) {
+    return;
+  }
+
+  if (window.confirm("確定要清除目前的遊戲進度嗎？")) {
+    clearSavedGame();
+  }
+}
+
 function loadSavedGame() {
   const savedText = localStorage.getItem(SAVE_KEY);
 
@@ -448,7 +463,9 @@ function loadSavedGame() {
   }
 
   if (currentScreen === "ending") {
-    showEnding(false);
+    const isFinalAct = currentAct >= gameData.acts.length - 1;
+    const savedEnding = isFinalAct ? null : getCurrentAct().failEnding;
+    showEnding(false, savedEnding);
     return true;
   }
 
@@ -691,7 +708,7 @@ function restartGame() {
 
 startButton.addEventListener("click", startGame);
 continueButton.addEventListener("click", loadSavedGame);
-clearSaveButton.addEventListener("click", clearSavedGame);
+clearSaveButton.addEventListener("click", handleClearSaveClick);
 restartButton.addEventListener("click", restartGame);
 skipOpeningButton.addEventListener("click", skipOpening);
 muteButton.addEventListener("click", toggleMute);
